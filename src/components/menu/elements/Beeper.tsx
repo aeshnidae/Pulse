@@ -25,8 +25,12 @@ export function Beeper() {
     <div
       className={`flex flex-col items-center justify-between bg-black/50 rounded-lg shadow-sm w-32 ${isBeeperActive ? "border-2 border-green-500/80" : ""}`}
     >
+      <div className="text-white text-center text-sm w-full select-none">
+        {" "}
+        Beep every...{" "}
+      </div>
       {/* Container for Time Selector and Button */}
-      <div className="flex items-center justify-between w-full ">
+      <div className="flex items-center justify-between w-30 p-1">
         {/* 2. Time Selector  */}
         <TimeSelector
           hours={hours}
@@ -41,7 +45,7 @@ export function Beeper() {
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none inline-block size-5 translate-x-0 rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out group-data-checked:translate-x-7"
+            className="pointer-events-none inline-block size-5 translate-x-0 rounded-full bg-white shadow-lg ring-0 transition duration-200 ease-in-out group-data-checked:translate-x-5"
           />
         </Switch>
       </div>

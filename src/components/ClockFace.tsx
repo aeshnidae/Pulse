@@ -6,11 +6,12 @@ import { useAppStore } from "../state/useAppStore";
 // Commands
 import { toggleMenuCommand } from "../commands/uiCommands";
 
-
 export function ClockFace() {
   const isMenuActive = useAppStore((state) => state.isMenuActive);
+  const opacity = useAppStore((state) => state.opacity);
   return (
     <div
+      data-tauri-drag-region
       onClick={(event) => {
         if (!isMenuActive) {
           event.stopPropagation();
@@ -31,6 +32,7 @@ export function ClockFace() {
             shadow-[0_0_20px_rgba(0,0,0,0.3)]
             cursor-auto
             overflow-hidden"
+      style={{ opacity }}
     >
       <Time />
       <MenuEntry />

@@ -1,4 +1,5 @@
 import { useAppStore } from "../state/useAppStore";
+import { triggerBeep } from "../services/notifyUser";
 import { calculateEndTime } from "../utils/timeLogic";
 
 export const processBeeperTick = (now: Date) => {
@@ -19,7 +20,11 @@ export const processBeeperTick = (now: Date) => {
 
   if (currentTimeMs >= nextBeepTime) {
     console.log("BEEP");
-    
+
+    // Play the beep sound
+    triggerBeep().catch((err) => {
+      console.error("Failed to trigger beep:", err);
+    });
 
     setNextBeep(now);
   };

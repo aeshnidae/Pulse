@@ -3,11 +3,12 @@ import { motion, AnimatePresence } from "framer-motion";
 
 import { Beeper } from "./elements/Beeper";
 import { QuickTask } from "./elements/QuickTask";
+import { Customization } from "./elements/Customization";
 
 const menuScreens = [
     <Beeper key="Beep"/>,
     <QuickTask key="Task"/>,
-    <span key="lol">Empty Menu 3</span>, // Added text just so you can see it while testing
+    <Customization key="Custom"/>,
 ];
 
 const slideVariants = {

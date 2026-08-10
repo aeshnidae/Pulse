@@ -14,7 +14,6 @@ export function QuickTask() {
   const [hours, setHours] = useState<number>(defaultHours);
   const [minutes, setMinutes] = useState<number>(defaultMinutes);
 
-
   const prepQuickTask = () => {
     console.log(`Task: "${taskName}" scheduled for ${hours}:${minutes}`);
     setQuickTask(taskName, hours, minutes);
@@ -32,7 +31,7 @@ export function QuickTask() {
         value={taskName}
         onChange={(e) => setTaskName(e.target.value)}
         // Added flex-grow to make it take up available width, and adjusted padding/margin for better spacing
-        className="w-full border-gray-300 rounded-md text-sm text-white text-center"
+        className="w-31 text-sm rounded-lg text-white text-center hover:bg-amber-800/10"
       />
 
       {/* Container for Time Selector and Button */}
@@ -54,7 +53,6 @@ export function QuickTask() {
         <button type="button" onClick={prepQuickTask}>
           <PlayIcon size={20} color="#ffffff" />
         </button>
-
       </div>
     </div>
   );

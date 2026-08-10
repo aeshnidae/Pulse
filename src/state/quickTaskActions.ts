@@ -1,4 +1,5 @@
 import { useAppStore } from "../state/useAppStore";
+import { triggerAlarm } from "../services/notifyUser";
 
 export const processQuickTaskTick = (now: Date) => {
   const currentState = useAppStore.getState();
@@ -9,9 +10,13 @@ export const processQuickTaskTick = (now: Date) => {
   
   if (currentState.quickTaskEnd != null && now >= currentState.quickTaskEnd) {
     console.log("Quick task has finished");
-    // Send notification
+
     useAppStore.setState({
       isQuickTaskActive: false,
+    });
+
+    triggerAlarm(currentState.quickTaskName).catch((err) => {
+      console.error("Failed to trigger notification:", err);
     });
   }
 };
