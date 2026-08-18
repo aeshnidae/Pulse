@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "pulse",
+  "productName": "Pulse",
   "version": "0.1.0",
   "identifier": "com.godmi.pulse",
   "build": {
@@ -20,7 +20,8 @@
         "transparent": true,
         "alwaysOnTop": true,
         "skipTaskbar":false,
-        "shadow":false
+        "shadow":false,
+        "devtools": false
       }
     ],
     "security": {

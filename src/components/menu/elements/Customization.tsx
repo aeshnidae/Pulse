@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MinusIcon,
   PlusIcon,
@@ -22,6 +22,22 @@ export function Customization() {
 
   // Which setting the +/- buttons currently control
   const [mode, setMode] = useState<CustomizationMode>("scale");
+
+  // Debounce the color picker: dragging fires many onChange events, so we
+  // wait until the user pauses before committing the final color to the store.
+  const colorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    return () => {
+      if (colorTimer.current) clearTimeout(colorTimer.current);
+    };
+  }, []);
+
+  const handleColorChange = (color: string) => {
+    if (colorTimer.current) clearTimeout(colorTimer.current);
+    colorTimer.current = setTimeout(() => {
+      setThemeColor(color);
+    }, 120);
+  };
 
   const activeValue = mode === "scale" ? scale : opacity;
   const activeLabel = mode === "scale" ? "Scale" : "Opacity";
@@ -80,7 +96,7 @@ export function Customization() {
           <input
             type="color"
             value={themeColor}
-            onChange={(e) => setThemeColor(e.target.value)}
+            onChange={(e) => handleColorChange(e.target.value)}
             className="size-5 cursor-pointer rounded border border-white/20 bg-transparent p-0"
             aria-label="Theme color"
           />

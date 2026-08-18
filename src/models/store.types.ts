@@ -25,6 +25,9 @@ export interface UiSlice {
 // Everything related to things that will need to be remembered after a restart
 // TODO - Implement setting persistancy after a restart
 export interface SettingsSlice {
+    // Hydration
+    hasHydrated: boolean;
+
     // Quick Task
     isQuickTaskActive: boolean;
     quickTaskStart: Date | null;
@@ -48,6 +51,10 @@ export interface SettingsSlice {
     opacity: number;
     themeColor: string;
     // activeTaskName: string | null;
+
+    // Window position
+    windowX: number | null; // Physical pixels
+    windowY: number | null; // Physical pixels
 }
 
 

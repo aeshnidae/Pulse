@@ -4,6 +4,9 @@ import { AppStore, SettingsSlice } from "../../models/store.types";
 export const createSettingsSlice: StateCreator<AppStore, [], [], SettingsSlice> = () => ({
     // Default settings
 
+    // Hydration
+    hasHydrated: false,
+
     // Quick Task
     isQuickTaskActive: false,
     quickTaskStart: null,
@@ -25,5 +28,9 @@ export const createSettingsSlice: StateCreator<AppStore, [], [], SettingsSlice> 
     // Theme
     scale: 1,
     opacity: 0.8,
-    themeColor: "#f45b48"
+    themeColor: "#f45b48",
+
+    // Window position (null until first moved event)
+    windowX: null,
+    windowY: null,
 })

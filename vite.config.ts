@@ -9,6 +9,13 @@ export default defineConfig(async () => ({
   plugins: [react(), tailwindcss()],
 
   // Vite options tailored for Tauri development and only applied in `tauri dev` or `tauri build`
+  esbuild:{
+    drop: ['console', 'debugger'] as any,
+  },
+  build: {
+    sourcemap: false,
+    minify: true,
+  },
   //
   // 1. prevent Vite from obscuring rust errors
   clearScreen: false,
