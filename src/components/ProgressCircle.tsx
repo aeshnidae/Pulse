@@ -14,8 +14,8 @@ export function ProgressCircle() {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      width="200"
-      height="200"
+      width="100%"
+      height="100%"
       transform="rotate(-90)"
       viewBox="-25 -25 250 250"
       className="absolute -z-1"

@@ -1,6 +1,6 @@
 import { useAppStore } from "../state/useAppStore";
 import { calculateEndTime } from "../utils/timeLogic";
-import { changeTauriSize } from "../services/changeTauriSize";
+import { windowService } from "../services/windowService";
 
 export const toggleMenuCommand = () => {
   useAppStore.setState((state) => ({
@@ -60,7 +60,7 @@ const clampStep = (value: number, min: number, max: number, step: number) => {
 
 export const setScale = async (value: number) => {
   const newScale = clampStep(value, 0.5, 2.0, 0.1);
-  await changeTauriSize(200 * newScale, 200 * newScale);
+  windowService.resize(200 * newScale, 200 * newScale);
   useAppStore.setState({
     scale: newScale,
   });

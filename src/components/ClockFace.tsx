@@ -23,7 +23,7 @@ export function ClockFace() {
             flex
             items-center
             justify-center
-            size-44
+            size-11/12
             rounded-full
             bg-black/30
             backdrop-blur-xs

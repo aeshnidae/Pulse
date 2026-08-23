@@ -74,7 +74,7 @@ export function Customization() {
           ) : (
             <BlendIcon size={16} color={themeColor} />
           )}
-          <span className="text-[10px] leading-none text-white/90">
+          <span className="text-xs leading-none text-white/90">
             {activeValue.toFixed(1)}
           </span>
         </button>
@@ -92,7 +92,7 @@ export function Customization() {
       {/* Row 2: Theme color picker */}
       <div className="flex items-center justify-center w-full pb-1">
         <label className="flex items-center gap-1 cursor-pointer">
-          <span className="text-[10px] leading-none text-white/70">Color</span>
+          <span className="text-xs leading-none text-white/70">Color</span>
           <input
             type="color"
             value={themeColor}
