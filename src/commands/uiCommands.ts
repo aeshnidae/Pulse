@@ -1,6 +1,10 @@
 import { useAppStore } from "../state/useAppStore";
 import { calculateEndTime } from "../utils/timeLogic";
-import { windowService } from "../services/windowService";
+import {
+  APPEARANCE_CONFIG,
+  AppearanceSettings,
+  clampStep,
+} from "../models/appearance";
 
 export const toggleMenuCommand = () => {
   useAppStore.setState((state) => ({
@@ -52,28 +56,39 @@ export const setBeeper = (hours: number, minutes: number) => {
   });
 };
 
-// Clamp a value to a min/max range and round to the given step.
-const clampStep = (value: number, min: number, max: number, step: number) => {
-  const clamped = Math.min(max, Math.max(min, value));
-  return Math.round(clamped / step) * step;
+// ------------------------------------------------------------
+// Appearance commands
+//
+// Each command is a thin wrapper: validate through the config,
+// then write only the changed field into the nested `appearance`
+// group. Side effects that follow a setting (e.g. resizing the
+// Tauri window when scale changes) do NOT live here — they are
+// the window-sync hook's job, so there is exactly one place that
+// reacts to each change.
+// ------------------------------------------------------------
+
+// Helper: merge a partial patch into the appearance group safely,
+// without clobbering sibling fields.
+const updateAppearance = (patch: Partial<AppearanceSettings>) => {
+  useAppStore.setState((state) => ({
+    appearance: { ...state.appearance, ...patch },
+  }));
 };
 
-export const setScale = async (value: number) => {
-  const newScale = clampStep(value, 0.5, 2.0, 0.1);
-  windowService.resize(200 * newScale, 200 * newScale);
-  useAppStore.setState({
-    scale: newScale,
+export const setScale = (value: number) => {
+  const config = APPEARANCE_CONFIG.scale;
+  updateAppearance({
+    scale: clampStep(value, config.min, config.max, config.step),
   });
 };
 
 export const setOpacity = (value: number) => {
-  useAppStore.setState({
-    opacity: clampStep(value, 0.5, 1.0, 0.1),
+  const config = APPEARANCE_CONFIG.opacity;
+  updateAppearance({
+    opacity: clampStep(value, config.min, config.max, config.step),
   });
 };
 
 export const setThemeColor = (color: string) => {
-  useAppStore.setState({
-    themeColor: color,
-  });
+  updateAppearance({ themeColor: color });
 };

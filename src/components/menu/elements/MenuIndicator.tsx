@@ -45,7 +45,7 @@ const describeArc = (
 
 export function MenuIndicator() {
   const currentState = useAppStore((state) => state.currentMenuIndex);
-  const themeColor = useAppStore((state) => state.themeColor);
+  const themeColor = useAppStore((state) => state.appearance.themeColor);
   // Using a 100x100 viewBox. Radius 48 leaves a 2px padding at the edges.
   const center = 50;
   const radius = 48;

@@ -5,10 +5,13 @@ import { Beeper } from "./elements/Beeper";
 import { QuickTask } from "./elements/QuickTask";
 import { Customization } from "./elements/Customization";
 
+// Screens are stored as COMPONENT REFERENCES, not rendered JSX:
+// the elements are only created when actually shown, and switching
+// screens stays cheap. Adding a new menu screen = one entry here.
 const menuScreens = [
-    <Beeper key="Beep"/>,
-    <QuickTask key="Task"/>,
-    <Customization key="Custom"/>,
+    Beeper,
+    QuickTask,
+    Customization,
 ];
 
 const slideVariants = {
@@ -44,7 +47,10 @@ export function MenuElements() {
                 transition={{type: "tween", duration: 0.3}}
                         className="absolute inset-0 flex flex-col items-center justify-center gap-1 pointer-events-auto "
                 >
-                    {menuScreens[currentIndex]}
+                    {(() => {
+                        const Screen = menuScreens[currentIndex];
+                        return <Screen />;
+                    })()}
                 </motion.div>
             </AnimatePresence>
         </div>

@@ -10,11 +10,12 @@ import { useTauriWindowSync } from "./hooks/useTauriWindowSync";
 import { ClockFace } from "./components/ClockFace";
 import { ProgressCircle } from "./components/ProgressCircle";
 
-const BASE_SIZE = 200;
+// The widget's natural size at scale 1 — shared with the window-sync hook.
+import { WIDGET_BASE_SIZE } from "./models/appearance";
 
 export default function App() {
   const hasHydrated = useAppStore((state) => state.hasHydrated);
-  const scale = useAppStore((state) => state.scale);
+  const scale = useAppStore((state) => state.appearance.scale);
 
   // Start the daemon when hydrated
   useEffect(() => {
@@ -40,7 +41,7 @@ export default function App() {
     );
   }
 
-  const currentSize = BASE_SIZE * scale;
+  const currentSize = WIDGET_BASE_SIZE * scale;
 
   return (
     <div

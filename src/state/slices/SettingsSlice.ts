@@ -25,11 +25,6 @@ export const createSettingsSlice: StateCreator<AppStore, [], [], SettingsSlice> 
     beeperIntervalMinutes:10,
     beeperNextBeep: null,
 
-    // Theme
-    scale: 1,
-    opacity: 0.8,
-    themeColor: "#f45b48",
-
     // Window position (null until first moved event)
     windowX: null,
     windowY: null,

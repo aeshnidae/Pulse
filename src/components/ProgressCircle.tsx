@@ -6,7 +6,7 @@ export function ProgressCircle() {
   const strokeWidth = 10;
 
   const progressPercent = useAppStore((state) => state.progressPercent);
-  const themeColor = useAppStore((state) => state.themeColor);
+  const themeColor = useAppStore((state) => state.appearance.themeColor);
 
   const circumference = 2 * Math.PI * radius;
   const progress = (progressPercent / 100) * circumference;

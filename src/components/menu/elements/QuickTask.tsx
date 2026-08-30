@@ -6,8 +6,8 @@ import { setQuickTask, stopQuickTask } from "../../../commands/uiCommands";
 
 export function QuickTask() {
   const isQuickTaskActive = useAppStore((state) => state.isQuickTaskActive);
-  const themeColor = useAppStore((state) => state.themeColor);
-  const scale = useAppStore((state) => state.scale);
+  const themeColor = useAppStore((state) => state.appearance.themeColor);
+  const scale = useAppStore((state) => state.appearance.scale);
   const defaultTaskName = useAppStore((state) => state.quickTaskName);
   const [taskName, setTaskName] = useState<string>(defaultTaskName);
 

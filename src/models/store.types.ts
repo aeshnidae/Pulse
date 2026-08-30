@@ -1,5 +1,7 @@
 // 1. Domain Types
 
+import { AppearanceSettings } from "./appearance";
+
 // Everything related to time
 export interface TimeSlice {
     progressPercent: number;
@@ -21,6 +23,12 @@ export interface UiSlice {
     // activeTab: 'tasks' | 'settings' | 'none';
 }
 
+
+// Everything the user can customize about how the widget looks.
+// The shape and constraints live in src/models/appearance.ts.
+export interface AppearanceSlice {
+    appearance: AppearanceSettings;
+}
 
 // Everything related to things that will need to be remembered after a restart
 // TODO - Implement setting persistancy after a restart
@@ -45,12 +53,6 @@ export interface SettingsSlice {
     beeperIntervalHours: number;
     beeperIntervalMinutes: number;
     beeperNextBeep: Date | null;
-
-    // Theme
-    scale: number;
-    opacity: number;
-    themeColor: string;
-    // activeTaskName: string | null;
 
     // Window position
     windowX: number | null; // Physical pixels
@@ -77,4 +79,4 @@ export interface SettingsSlice {
 
 // 2. The Master Type
 // This intersects all our slices into one giant object type
-export type AppStore = TimeSlice & UiSlice & SettingsSlice;
+export type AppStore = TimeSlice & UiSlice & AppearanceSlice & SettingsSlice;

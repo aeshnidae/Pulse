@@ -3,19 +3,21 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 
 import { useAppStore } from "../state/useAppStore";
 import { windowService } from "../services/windowService";
+import { WIDGET_BASE_SIZE } from "../models/appearance";
 
-const BASE_SIZE = 200;
-
+// This hook is the SINGLE place that reacts to appearance scale changes
+// by resizing the physical Tauri window. The scale command only writes
+// state; every real-world side effect lives here.
 export function useTauriWindowSync() {
   const hasHydrated = useAppStore((state) => state.hasHydrated);
-  const scale = useAppStore((state) => state.scale);
+  const scale = useAppStore((state) => state.appearance.scale);
   const windowX = useAppStore((state) => state.windowX);
   const windowY = useAppStore((state) => state.windowY);
 
   // 1. Sync window size when scale changes
   useEffect(() => {
     if (hasHydrated) {
-      windowService.resize(BASE_SIZE * scale, BASE_SIZE * scale);
+      windowService.resize(WIDGET_BASE_SIZE * scale, WIDGET_BASE_SIZE * scale);
     }
   }, [hasHydrated, scale]);
 

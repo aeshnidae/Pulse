@@ -29,8 +29,8 @@ const backdropVariants: Variants = {
 
 export function MenuEntry() {
   const isMenuActive = useAppStore((state) => state.isMenuActive);
-  const themeColor = useAppStore((state) => state.themeColor);
-  const scale = useAppStore((state) => state.scale);
+  const themeColor = useAppStore((state) => state.appearance.themeColor);
+  const scale = useAppStore((state) => state.appearance.scale);
 
   return (
     <AnimatePresence>

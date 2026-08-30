@@ -8,7 +8,7 @@ import { toggleMenuCommand } from "../commands/uiCommands";
 
 export function ClockFace() {
   const isMenuActive = useAppStore((state) => state.isMenuActive);
-  const opacity = useAppStore((state) => state.opacity);
+  const opacity = useAppStore((state) => state.appearance.opacity);
   return (
     <div
       data-tauri-drag-region

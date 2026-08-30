@@ -1,13 +1,15 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
-import { AppStore, SettingsSlice } from "../models/store.types";
+import { AppStore, AppearanceSlice, SettingsSlice } from "../models/store.types";
 import { createTimeSlice } from "./slices/TimeSlice";
 import { createUiSlice } from "./slices/UiSlice";
 import { createSettingsSlice } from "./slices/SettingsSlice";
+import { createAppearanceSlice } from "./slices/AppearanceSlice";
 import { tauriStorage } from "./tauriStorage";
 
-// Everything we want to remember after a restart (all of SettingsSlice except hasHydrated)
-type PersistedSettings = Omit<SettingsSlice, "hasHydrated">;
+// Everything we want to remember after a restart (all of SettingsSlice
+// except hasHydrated, plus the whole appearance group).
+type PersistedSettings = Omit<SettingsSlice, "hasHydrated"> & AppearanceSlice;
 
 // Converts a persisted ISO string back into a Date, falling back to the
 // current value when nothing was persisted.
@@ -28,6 +30,7 @@ export const useAppStore = create<AppStore>()(
       ...createTimeSlice(...a),
       ...createUiSlice(...a),
       ...createSettingsSlice(...a),
+      ...createAppearanceSlice(...a),
     }),
     {
       name: "settings",
@@ -46,9 +49,9 @@ export const useAppStore = create<AppStore>()(
         beeperIntervalHours: state.beeperIntervalHours,
         beeperIntervalMinutes: state.beeperIntervalMinutes,
         beeperNextBeep: state.beeperNextBeep,
-        scale: state.scale,
-        opacity: state.opacity,
-        themeColor: state.themeColor,
+        // The whole appearance group persists as ONE field — adding a new
+        // customization later is a one-entry change, not another line here.
+        appearance: state.appearance,
         windowX: state.windowX,
         windowY: state.windowY,
       }),
