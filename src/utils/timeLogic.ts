@@ -112,13 +112,6 @@ export function calculateEndTime(now: Date, hours: number, minutes: number) {
 
 
 //----------------------------------------------------------
-// Calculate minutes from hours+minutes 
-export function hoursMinutesToMinutes(hours: number, minutes:number) {
-  const toMinutes = hours * 60 + minutes;
-  return toMinutes;
-}
-
-//----------------------------------------------------------
 // A beeper interval of 0:00 is treated as "no repeating beeps".
 // It only ever produces the one-shot confirmation beep when the
 // beeper is turned ON — never a repeating schedule (which would

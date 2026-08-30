@@ -12,6 +12,11 @@ export const toggleMenuCommand = () => {
   }));
 };
 
+// Starts a quick task counting down from `hours`:`minutes`.
+//
+// A 0:00 duration is an INSTANT ALARM PREVIEW (end == start): the next
+// tick fires the notification, so the user immediately sees what the
+// alarm looks like — the built-in way to test it without waiting.
 export const setQuickTask = (
   taskName: string,
   hours: number,
@@ -29,10 +34,25 @@ export const setQuickTask = (
   });
 };
 
+// Cancels the task by hand (the ✕ button). Clears every task field so
+// nothing stale lingers between runs.
 export const stopQuickTask = () => {
   useAppStore.setState({
     isQuickTaskActive: false,
     quickTaskName: "",
+    quickTaskStart: null,
+    quickTaskEnd: null,
+  });
+};
+
+// Fired by the tick processor when a task's time runs out. The command
+// owns state; the tick only decides WHEN completion happens.
+export const completeQuickTask = () => {
+  useAppStore.setState({
+    isQuickTaskActive: false,
+    quickTaskName: "",
+    quickTaskStart: null,
+    quickTaskEnd: null,
   });
 };
 

@@ -22,13 +22,18 @@ async fn set_window_position(window: Window, x: i32, y: i32) -> Result<(), Strin
 }
 
 #[tauri::command]
-fn trigger_alarm(task: String) {
-    Notification::new()
+fn trigger_alarm(task: String) -> Result<(), String> {
+    // `show()` returns a platform-specific NotificationHandle. We don't
+    // need it for a one-shot alarm (it would let us close the
+    // notification early), so it is deliberately discarded. The `?`
+    // converts the error half into our String error — never a panic.
+    let _handle = Notification::new()
         .summary("Widget Alert")
         .body(&format!("Time to {}", task))
         .sound_name("Default")
         .show()
-        .unwrap();
+        .map_err(|e| format!("Failed to show notification: {e}"))?;
+    Ok(())
 }
 
 #[cfg(target_os = "windows")]
