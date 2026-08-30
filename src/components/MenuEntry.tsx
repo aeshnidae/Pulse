@@ -29,6 +29,8 @@ const backdropVariants: Variants = {
 
 export function MenuEntry() {
   const isMenuActive = useAppStore((state) => state.isMenuActive);
+  const themeColor = useAppStore((state) => state.themeColor);
+  const scale = useAppStore((state) => state.scale);
 
   return (
     <AnimatePresence>
@@ -50,7 +52,7 @@ export function MenuEntry() {
             className="absolute bottom-3 z-20"
             onClick={toggleMenuCommand}
           >
-            <CircleChevronDownIcon size={20} color="#ffffff" />
+            <CircleChevronDownIcon size={20 * scale} color={themeColor} />
           </button>
         </motion.div>
       )}

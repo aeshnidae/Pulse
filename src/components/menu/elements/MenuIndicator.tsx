@@ -45,6 +45,7 @@ const describeArc = (
 
 export function MenuIndicator() {
   const currentState = useAppStore((state) => state.currentMenuIndex);
+  const themeColor = useAppStore((state) => state.themeColor);
   // Using a 100x100 viewBox. Radius 48 leaves a 2px padding at the edges.
   const center = 50;
   const radius = 48;
@@ -74,7 +75,7 @@ export function MenuIndicator() {
               initial={false}
               animate={{
                 
-                stroke: isActive ? "#5eb339" : "#e6ffdb",
+                stroke: isActive ? themeColor : `${themeColor}55`,
                 opacity: isActive ? 1 : 0.5,
               }}
               transition={{ duration: 0.3, ease: "easeOut" }}

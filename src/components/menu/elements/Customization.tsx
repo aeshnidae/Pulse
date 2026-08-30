@@ -60,7 +60,7 @@ export function Customization() {
           className="flex items-center justify-center size-6 rounded hover:bg-white/10"
           aria-label={`Decrease ${activeLabel}`}
         >
-          <MinusIcon size={16} color="#ffffff" />
+          <MinusIcon size={16 * scale} color={themeColor} />
         </button>
 
         <button
@@ -70,9 +70,9 @@ export function Customization() {
           aria-label={`Toggle between scale and opacity (currently ${activeLabel})`}
         >
           {mode === "scale" ? (
-            <MoveDiagonalIcon size={16} color={themeColor} />
+            <MoveDiagonalIcon size={16 * scale} color={themeColor} />
           ) : (
-            <BlendIcon size={16} color={themeColor} />
+            <BlendIcon size={16 * scale} color={themeColor} />
           )}
           <span className="text-xs leading-none text-white/90">
             {activeValue.toFixed(1)}
@@ -85,7 +85,7 @@ export function Customization() {
           className="flex items-center justify-center size-6 rounded hover:bg-white/10"
           aria-label={`Increase ${activeLabel}`}
         >
-          <PlusIcon size={16} color="#ffffff" />
+          <PlusIcon size={16 * scale} color={themeColor} />
         </button>
       </div>
 

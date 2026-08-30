@@ -6,6 +6,8 @@ import { setQuickTask, stopQuickTask } from "../../../commands/uiCommands";
 
 export function QuickTask() {
   const isQuickTaskActive = useAppStore((state) => state.isQuickTaskActive);
+  const themeColor = useAppStore((state) => state.themeColor);
+  const scale = useAppStore((state) => state.scale);
   const defaultTaskName = useAppStore((state) => state.quickTaskName);
   const [taskName, setTaskName] = useState<string>(defaultTaskName);
 
@@ -48,10 +50,10 @@ export function QuickTask() {
 
         {/* 3. Start / Stop Button */}
         <button type="button" onClick={stopQuickTask}>
-          <XIcon size={20} color="#ffffff" />
+          <XIcon size={20 * scale} color={themeColor} />
         </button>
         <button type="button" onClick={prepQuickTask}>
-          <PlayIcon size={20} color="#ffffff" />
+          <PlayIcon size={20 * scale} color={themeColor} />
         </button>
       </div>
     </div>

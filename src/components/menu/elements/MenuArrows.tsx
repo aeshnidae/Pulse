@@ -6,14 +6,23 @@ import { ChevronRightIcon } from "@animateicons/react/lucide";
 
 export function MenuArrows() {
   const themeColor = useAppStore((state) => state.themeColor);
+  const scale = useAppStore((state) => state.scale);
   return (
     <div className="absolute inset-x-0 px-[0.5] flex justify-between items-center">
       <button type="button" onClick={handlePrevMenu}>
-        <ChevronLeftIcon size={24} duration={0.4} color={themeColor} />
+        <ChevronLeftIcon
+          size={24 * scale}
+          duration={0.4}
+          color={themeColor}
+        />
       </button>
 
       <button type="button" onClick={handleNextMenu}>
-        <ChevronRightIcon size={24} duration={0.4} color={themeColor} />
+        <ChevronRightIcon
+          size={24 * scale}
+          duration={0.4}
+          color={themeColor}
+        />
       </button>
     </div>
   );
