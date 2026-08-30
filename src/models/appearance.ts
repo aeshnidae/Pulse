@@ -57,6 +57,21 @@ export const clampStep = (
   return Math.round(clamped / step) * step;
 };
 
+// Maps a setting's current value onto its configured range [min, max],
+// returning a 0–100 percent for a progress indicator. Out-of-range values
+// clamp to 0/100. Examples with scale (0.5–2.0): 1.0 → 33%, 1.25 → 50%,
+// 2.0 → 100%. The future customization UX uses this to show the ring
+// where a setting sits.
+export const valueToProgressPercent = (
+  value: number,
+  min: number,
+  max: number,
+): number => {
+  if (max <= min) return 0;
+  const ratio = (value - min) / (max - min);
+  return Math.round(Math.min(100, Math.max(0, ratio * 100)));
+};
+
 // The widget's natural size at scale = 1. Everything that depends
 // on the widget's footprint (window size, layout) derives from this.
 export const WIDGET_BASE_SIZE = 200;

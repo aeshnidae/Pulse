@@ -27,7 +27,20 @@ export const determineProgress = (
   return calculateDayProgress(dayStart, now, dayEnd);
 };
 
-// Calculate progress for the Quick Task
+// Calculate progress for the Quick Task.
+//
+// Deliberately returns the RAW fractional percent — NO Math.round.
+// The daemon ticks once per second and the ring re-renders on each
+// tick, so fractional values advance the ring smoothly every second.
+// Rounding to integers made the visuals jagged: the ring stalled on
+// one integer, then jumped — noticeable on short tasks and settings
+// previews (a second is a meaningful slice of a 10-minute task).
+//
+// The original worry — that a long float would cause an expensive
+// re-render every second — doesn't hold: the clock (Time.tsx) already
+// re-renders once per second anyway, re-rendering a two-element SVG
+// circle is trivially cheap, and Zustand's selector equality skips
+// re-renders whenever the value is unchanged.
 export const calculateQuickTaskProgress = (
   start: Date,
   now: Date,
@@ -40,11 +53,16 @@ export const calculateQuickTaskProgress = (
     return 0;
   }
 
-  const progress = (elapsed / diff) * 100;
-  return Math.round(progress);
+  return (elapsed / diff) * 100;
 };
 
-// Calculate progress for the day
+// Calculate progress for the day.
+//
+// Like calculateQuickTaskProgress, returns the raw fractional percent
+// (no Math.round) so the ring never stalls-and-jumps. For a full day
+// the per-second delta is tiny either way; the precision matters for
+// the same reason as above — smoothness is worth more than a rounded,
+// tidier-looking number in the store.
 export const calculateDayProgress = (
   dayStart: number,
   now: Date,
@@ -71,16 +89,14 @@ export const calculateDayProgress = (
   if (minutesDuration <= 0) {
     // Fallback
     const elapsed = minutesNow - dayStart;
-    return Math.round((elapsed / minutesInDay) * 100);
+    return (elapsed / minutesInDay) * 100;
   }
 
   // Calculate the elapsed time from the start of the window up to 'now'.
   const elapsedFromStart = minutesNow - dayStart;
 
   // Calculate progress as a percentage of the duration.
-  const progress = (elapsedFromStart / minutesDuration) * 100;
-
-  return Math.round(progress);
+  return (elapsedFromStart / minutesDuration) * 100;
 };
 //----------------------------------------------------------
 

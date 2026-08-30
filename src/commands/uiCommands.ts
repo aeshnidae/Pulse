@@ -12,6 +12,18 @@ export const toggleMenuCommand = () => {
   }));
 };
 
+// Shows `percent` on the progress ring instead of the daemon's
+// clock/task progress. The future customization UX sets this while the
+// user tweaks a setting, visualizing where the value sits in its range
+// (see valueToProgressPercent in models/appearance.ts). Pass null to
+// return the ring to the normal clock/task progress.
+export const setProgressPreview = (percent: number | null) => {
+  useAppStore.setState({
+    progressPreviewPercent:
+      percent == null ? null : Math.min(100, Math.max(0, percent)),
+  });
+};
+
 // Starts a quick task counting down from `hours`:`minutes`.
 //
 // A 0:00 duration is an INSTANT ALARM PREVIEW (end == start): the next

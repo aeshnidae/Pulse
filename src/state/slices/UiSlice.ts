@@ -6,4 +6,7 @@ export const createUiSlice: StateCreator<AppStore, [], [], UiSlice> = () => ({
     currentMenuIndex: 1,
     slideDirection: 0,
     menuItemsCount: 3,
+    // No preview by default — the ring shows the daemon's clock/task
+    // progress until the customization UX sets one.
+    progressPreviewPercent: null,
 })

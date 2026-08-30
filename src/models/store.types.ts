@@ -20,6 +20,10 @@ export interface UiSlice {
     currentMenuIndex: number;
     slideDirection: number;
     menuItemsCount: number,
+    // When set, the progress ring shows THIS percent instead of the
+    // daemon's clock/task progress. Used (soon) by the customization UX
+    // to visualize a setting's current value; null = normal clock ring.
+    progressPreviewPercent: number | null;
     // activeTab: 'tasks' | 'settings' | 'none';
 }
 
