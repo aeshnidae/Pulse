@@ -14,8 +14,6 @@ export function Beeper() {
   const handleTimeChangeAndSchedule = useCallback(
     (newHours: number, newMinutes: number) => {
       // 2. Call the setBeeper directly when time changes
-
-      console.log(`Beeper scheduled every ${newHours}:${newMinutes}`);
       setBeeper(newHours, newMinutes);
     },
     [], // Only depends on stable setters

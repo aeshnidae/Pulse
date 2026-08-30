@@ -117,3 +117,13 @@ export function hoursMinutesToMinutes(hours: number, minutes:number) {
   const toMinutes = hours * 60 + minutes;
   return toMinutes;
 }
+
+//----------------------------------------------------------
+// A beeper interval of 0:00 is treated as "no repeating beeps".
+// It only ever produces the one-shot confirmation beep when the
+// beeper is turned ON — never a repeating schedule (which would
+// beep every second).
+export function isValidBeeperInterval(hours: number, minutes: number): boolean {
+  return hours > 0 || minutes > 0;
+}
+//----------------------------------------------------------

@@ -1,5 +1,5 @@
 import { useAppStore } from "../state/useAppStore";
-import { calculateEndTime } from "../utils/timeLogic";
+import { calculateEndTime, isValidBeeperInterval } from "../utils/timeLogic";
 import {
   APPEARANCE_CONFIG,
   AppearanceSettings,
@@ -41,10 +41,36 @@ export const toggleBeeperCommand = () => {
     const isBeeperActive = !state.isBeeperActive;
     return {
       isBeeperActive,
-      // Reset the scheduled beep when turning off, so re-enabling
-      // schedules a fresh beep from that point instead of firing a stale one.
-      beeperNextBeep: isBeeperActive ? state.beeperNextBeep : null,
+      // Turning ON fires an instant one-shot beep on the NEXT tick, so the
+      // user immediately hears what the beep sounds like — even when the
+      // interval is 0:00 (see scheduleNextBeep). This is also the built-in
+      // sound preview: flip the switch off, then on, to hear it again.
+      // Turning OFF clears the schedule so re-enabling starts fresh.
+      beeperNextBeep: isBeeperActive ? new Date() : null,
     };
+  });
+};
+
+// (Re)start the beeper schedule from `now`. Tick processors call this
+// command instead of writing state directly — commands are the only
+// place state is mutated.
+export const scheduleNextBeep = (now: Date) => {
+  const { beeperIntervalHours, beeperIntervalMinutes } = useAppStore.getState();
+
+  // 0:00 is deliberately NOT a repeating interval: scheduling it would
+  // beep every second. After the one-shot toggle-on beep there is
+  // nothing more to schedule, so clear the pending beep and go silent.
+  if (!isValidBeeperInterval(beeperIntervalHours, beeperIntervalMinutes)) {
+    useAppStore.setState({ beeperNextBeep: null });
+    return;
+  }
+
+  useAppStore.setState({
+    beeperNextBeep: calculateEndTime(
+      now,
+      beeperIntervalHours,
+      beeperIntervalMinutes,
+    ),
   });
 };
 
